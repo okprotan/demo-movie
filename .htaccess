@@ -1,0 +1,28 @@
+RewriteEngine On
+
+# Ẩn đuôi .php trên toàn site
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^([a-zA-Z0-9_-]+)$ $1.php [L,QSA]
+
+# Chuyển hướng index.html sang index.php
+RewriteRule ^index\.html$ index.php [L]
+
+# Xử lý URL đẹp cho phim
+RewriteRule ^xem-phim/([^/]+)-tap-([^/]+)-([^/]+)\.html$ index.php?page=watch&slug=$1&episode=$2&id=$3 [L,QSA]
+RewriteRule ^thong-tin-phim/([^/]+)-([^/]+)\.html$ index.php?page=detail&slug=$1&id=$2 [L,QSA]
+
+# Xử lý API
+RewriteRule ^api/(.*)$ api.php?$1 [L,QSA]
+
+# Bảo vệ file .htaccess
+<Files .htaccess>
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Bảo vệ file api.php
+<Files api.php>
+    Order allow,deny
+    Allow from all
+</Files> 
